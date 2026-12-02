@@ -79,7 +79,7 @@ static uint8_t i2c_read_buffer[PACKET_SIZE] = {PACKET_SOP,
 static cy_stc_scb_i2c_context_t i2c_context;
 const cy_stc_sysint_t IRQ_CFG_I2C =
 {
-    .intrSrc = (NvicMux2_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | I2C_SLAVE_IRQ,
+    .intrSrc = ((cy_sysint_int_src_t)((NvicMux2_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | I2C_SLAVE_IRQ)),
     .intrPriority = 0u,
 };
 
@@ -138,8 +138,8 @@ void i2c_slave_callback(uint32_t event)
             {
                 printf("User LED should start blinking \r\n");
                 /* Execute command */
-                Cy_GPIO_Write(CYBSP_USER_LED1_PORT,
-                              CYBSP_USER_LED1_PIN,
+                Cy_GPIO_Write(CYBSP_USER_LED_PORT,
+                              CYBSP_USER_LED_PIN,
                               i2c_write_buffer[PACKET_CMD_POS]);
 
                 /* Update status of received command */
